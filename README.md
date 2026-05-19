@@ -1,10 +1,10 @@
-# 🌸 Mój Budżet — instrukcja obsługi
+# Mój Budżet — instrukcja obsługi
 
 Słodki kalkulator budżetu domowego w stylu butter yellow. Działa w całości w przeglądarce, nie wymaga internetu ani instalacji.
 
 ---
 
-## 🚀 Jak uruchomić
+## Jak uruchomić
 
 ### Na komputerze
 1. Pobierz plik `moj-budzet.html`
@@ -18,41 +18,41 @@ Słodki kalkulator budżetu domowego w stylu butter yellow. Działa w całości 
 
 ---
 
-## 📋 Co umie kalkulator
+## Co potrafi kalkulator
 
-### 📅 Zakładka „Miesiąc"
+### Zakładka „Miesiąc"
 - Wpisujesz swoje **przychody** (pensja + inne)
 - Wpisujesz **planowane wydatki** w 8 kategoriach: Mieszkanie, Jedzenie, Transport, Uroda, Rozrywka, Zdrowie, Oszczędności, Inne
 - Możesz dodać **notatki** na dany miesiąc (cele, przemyślenia)
 
-### 💸 Zakładka „Transakcje"
+### Zakładka „Transakcje"
 - Dodajesz **pojedyncze transakcje** na bieżąco (np. Biedronka — 47 zł)
 - Każda transakcja ma opis, kwotę, typ (wydatek/przychód) i kategorię
 - Masz pełną **historię** z możliwością usuwania wpisów
 - Transakcje **sumują się** automatycznie z planowanymi wydatkami per kategoria
 
-### 📆 Zakładka „Tydzień"
+### Zakładka „Tydzień"
 - Podgląd transakcji **pogrupowanych po dniach**
 - Wykres słupkowy **wydatków per kategoria** — widać gdzie idzie najwięcej
 
-### 🐷 Zakładka „Oszczędności"
-- Ustawiasz **cel oszczędnościowy** z nazwą (np. Wakacje 🌴) i kwotą docelową
+### Zakładka „Oszczędności"
+- Ustawiasz **cel oszczędnościowy** z nazwą (np. Wakacje ) i kwotą docelową
 - Wpisujesz ile już odłożyłaś → pokazuje się **pasek postępu**
 - Podsumowanie miesiąca: przychody, wydatki, kwota do odłożenia
 
 ---
 
-## 🗂️ Nawigacja między miesiącami
+## Nawigacja między miesiącami
 
 Strzałki **‹ ›** przy nazwie miesiąca pozwalają przełączać się między miesiącami. Każdy miesiąc ma swoje osobne dane — możesz wrócić do poprzednich i sprawdzić historię.
 
 ---
 
-## 💾 Zapisywanie danych
+## Zapisywanie danych
 
 Dane zapisują się **automatycznie** w pamięci przeglądarki (localStorage) — nie musisz klikać żadnego przycisku.
 
-⚠️ **Ważne:** dane są przypisane do konkretnej przeglądarki na konkretnym urządzeniu.
+ **Ważne:** dane są przypisane do konkretnej przeglądarki na konkretnym urządzeniu.
 - Wyczyszczenie cache/historii przeglądarki **usunie dane**
 - Otwarcie pliku w innej przeglądarce = puste dane
 
@@ -60,7 +60,7 @@ Jeśli chcesz mieć kopię zapasową, możesz poprosić o dodanie przycisku **ek
 
 ---
 
-## 🌻 Wskazówki
+##Wskazówki
 
 - Najlepiej raz w miesiącu uzupełnić zakładkę **Miesiąc** (plan)
 - Na bieżąco dodawać transakcje w zakładce **Transakcje**
@@ -69,4 +69,4 @@ Jeśli chcesz mieć kopię zapasową, możesz poprosić o dodanie przycisku **ek
 
 ---
 
-*Zrobiony z 💛 przez Claude*
+
