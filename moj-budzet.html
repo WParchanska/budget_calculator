@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌸 Mój Budżet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: linear-gradient(135deg, #fffbeb 0%, #fef9c3 40%, #fff7ed 100%); min-height: 100vh; font-family: 'Nunito', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #fef9c3; }
+    ::-webkit-scrollbar-thumb { background: #fcd34d; border-radius: 10px; }
+    input::placeholder, textarea::placeholder { color: #d97706; opacity: 0.6; }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    .pop { animation: pop 0.4s cubic-bezier(0.36,0.07,0.19,0.97); }
+    @keyframes pop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+    .tab-btn { transition: all 0.2s ease; cursor: pointer; }
+    .tab-btn:hover { transform: translateY(-2px); }
+    .tr-row:hover { background: rgba(254,243,199,0.8) !important; }
+    .del-btn:hover { background: #fca5a5 !important; }
+    input:focus, select:focus, textarea:focus { border-color: #f59e0b !important; box-shadow: 0 0 0 3px rgba(251,191,36,0.25); outline: none; }
+    .deko { position: fixed; pointer-events: none; opacity: 0.1; }
+    .hidden { display: none !important; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 400px) {
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Dekoracje -->
+<svg class="deko" style="top:20px;right:20px;width:120px;height:120px" viewBox="0 0 64 64" fill="none">
+  <ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.9"/>
+  <ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.9"/>
+  <ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.9"/>
+  <ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.9"/>
+  <ellipse cx="18" cy="18" rx="7" ry="11" fill="#fcd34d" opacity="0.75" transform="rotate(-45 18 18)"/>
+  <ellipse cx="46" cy="18" rx="7" ry="11" fill="#fcd34d" opacity="0.75" transform="rotate(45 46 18)"/>
+  <ellipse cx="18" cy="46" rx="7" ry="11" fill="#fcd34d" opacity="0.75" transform="rotate(45 18 46)"/>
+  <ellipse cx="46" cy="46" rx="7" ry="11" fill="#fcd34d" opacity="0.75" transform="rotate(-45 46 46)"/>
+  <circle cx="32" cy="32" r="10" fill="#f59e0b"/>
+  <circle cx="32" cy="32" r="6" fill="#fbbf24"/>
+  <circle cx="30" cy="30" r="2" fill="#fde68a" opacity="0.7"/>
+</svg>
+<svg class="deko" style="bottom:40px;left:10px;width:100px;height:100px" viewBox="0 0 64 64" fill="none">
+  <ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.9"/>
+  <ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.9"/>
+  <ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.9"/>
+  <ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.9"/>
+  <circle cx="32" cy="32" r="10" fill="#f59e0b"/>
+  <circle cx="32" cy="32" r="6" fill="#fbbf24"/>
+</svg>
+
+<div style="padding:20px 16px 80px; max-width:640px; margin:0 auto;">
+
+  <!-- Header -->
+  <div style="text-align:center; margin-bottom:24px;">
+    <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:6px;">
+      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" style="filter:drop-shadow(0 2px 4px rgba(245,158,11,0.4))">
+        <ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.9"/>
+        <ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.9"/>
+        <ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.9"/>
+        <ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.9"/>
+        <ellipse cx="18" cy="18" rx="7" ry="11" fill="#fcd34d" opacity="0.75" transform="rotate(-45 18 18)"/>
+        <ellipse cx="46" cy="18" rx="7" ry="11" fill="#fcd34d" opacity="0.75" transform="rotate(45 46 18)"/>
+        <ellipse cx="18" cy="46" rx="7" ry="11" fill="#fcd34d" opacity="0.75" transform="rotate(45 18 46)"/>
+        <ellipse cx="46" cy="46" rx="7" ry="11" fill="#fcd34d" opacity="0.75" transform="rotate(-45 46 46)"/>
+        <circle cx="32" cy="32" r="10" fill="#f59e0b"/>
+        <circle cx="32" cy="32" r="6" fill="#fbbf24"/>
+        <circle cx="30" cy="30" r="2" fill="#fde68a" opacity="0.7"/>
+      </svg>
+      <h1 style="font-family:'Pacifico',cursive; font-size:clamp(24px,6vw,36px); color:#92400e; text-shadow:2px 3px 0 rgba(251,191,36,0.3);">Mój Budżet</h1>
+      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" style="filter:drop-shadow(0 2px 4px rgba(245,158,11,0.4))">
+        <ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.9"/>
+        <ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.9"/>
+        <ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.9"/>
+        <ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.9"/>
+        <ellipse cx="18" cy="18" rx="7" ry="11" fill="#fcd34d" opacity="0.75" transform="rotate(-45 18 18)"/>
+        <ellipse cx="46" cy="18" rx="7" ry="11" fill="#fcd34d" opacity="0.75" transform="rotate(45 46 18)"/>
+        <ellipse cx="18" cy="46" rx="7" ry="11" fill="#fcd34d" opacity="0.75" transform="rotate(45 18 46)"/>
+        <ellipse cx="46" cy="46" rx="7" ry="11" fill="#fcd34d" opacity="0.75" transform="rotate(-45 46 46)"/>
+        <circle cx="32" cy="32" r="10" fill="#f59e0b"/>
+        <circle cx="32" cy="32" r="6" fill="#fbbf24"/>
+        <circle cx="30" cy="30" r="2" fill="#fde68a" opacity="0.7"/>
+      </svg>
+    </div>
+    <p style="color:#b45309; font-size:14px; font-weight:600;">🌻 planer finansowy 🌻</p>
+
+    <!-- Nawigacja miesiąc -->
+    <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-top:16px;">
+      <button onclick="zmienMiesiac(-1)" style="background:#fde68a; border:2px solid #fcd34d; border-radius:50%; width:36px; height:36px; font-size:18px; color:#92400e; cursor:pointer;">‹</button>
+      <div id="naglowekMiesiac" style="background:#fef3c7; border:2px solid #fcd34d; border-radius:20px; padding:8px 20px; font-weight:800; color:#92400e; font-size:16px;"></div>
+      <button onclick="zmienMiesiac(1)" style="background:#fde68a; border:2px solid #fcd34d; border-radius:50%; width:36px; height:36px; font-size:18px; color:#92400e; cursor:pointer;">›</button>
+    </div>
+  </div>
+
+  <!-- Bilans -->
+  <div class="grid-3" style="margin-bottom:20px;">
+    <div style="background:#86efac; border-radius:20px; padding:14px 10px; text-align:center; border:2px solid rgba(255,255,255,0.5); box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+      <div style="font-size:20px;">📈</div>
+      <div style="font-size:11px; font-weight:800; color:#1c1917; text-transform:uppercase; letter-spacing:0.5px; margin-top:2px;">Przychody</div>
+      <div id="sumaPrzychody" style="font-size:clamp(12px,3vw,15px); font-weight:900; color:#1c1917; margin-top:4px;">0,00 zł</div>
+    </div>
+    <div style="background:#fca5a5; border-radius:20px; padding:14px 10px; text-align:center; border:2px solid rgba(255,255,255,0.5); box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+      <div style="font-size:20px;">📉</div>
+      <div style="font-size:11px; font-weight:800; color:#1c1917; text-transform:uppercase; letter-spacing:0.5px; margin-top:2px;">Wydatki</div>
+      <div id="sumaWydatki" style="font-size:clamp(12px,3vw,15px); font-weight:900; color:#1c1917; margin-top:4px;">0,00 zł</div>
+    </div>
+    <div id="bilansBg" style="background:#86efac; border-radius:20px; padding:14px 10px; text-align:center; border:2px solid rgba(255,255,255,0.5); box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+      <div id="bilansIkona" style="font-size:20px;">🌟</div>
+      <div style="font-size:11px; font-weight:800; color:#1c1917; text-transform:uppercase; letter-spacing:0.5px; margin-top:2px;">Bilans</div>
+      <div id="sumaBilans" style="font-size:clamp(12px,3vw,15px); font-weight:900; color:#1c1917; margin-top:4px;">0,00 zł</div>
+    </div>
+  </div>
+
+  <!-- Zakładki -->
+  <div style="display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; justify-content:center;">
+    <button class="tab-btn" id="tab-miesiac" onclick="pokazZakladke('miesiac')" style="background:#f59e0b; border:2px solid #d97706; border-radius:20px; padding:8px 16px; font-family:'Nunito',sans-serif; font-weight:800; font-size:13px; color:white; box-shadow:0 4px 12px rgba(245,158,11,0.4);">📅 Miesiąc</button>
+    <button class="tab-btn" id="tab-transakcje" onclick="pokazZakladke('transakcje')" style="background:#fef3c7; border:2px solid #fcd34d; border-radius:20px; padding:8px 16px; font-family:'Nunito',sans-serif; font-weight:800; font-size:13px; color:#92400e;">💸 Transakcje</button>
+    <button class="tab-btn" id="tab-tygodniowy" onclick="pokazZakladke('tygodniowy')" style="background:#fef3c7; border:2px solid #fcd34d; border-radius:20px; padding:8px 16px; font-family:'Nunito',sans-serif; font-weight:800; font-size:13px; color:#92400e;">📆 Tydzień</button>
+    <button class="tab-btn" id="tab-oszczednosci" onclick="pokazZakladke('oszczednosci')" style="background:#fef3c7; border:2px solid #fcd34d; border-radius:20px; padding:8px 16px; font-family:'Nunito',sans-serif; font-weight:800; font-size:13px; color:#92400e;">🐷 Oszczędności</button>
+  </div>
+
+  <!-- ZAKŁADKA: MIESIĄC -->
+  <div id="sekcja-miesiac" class="fade-in">
+
+    <div style="background:rgba(255,253,240,0.92); border-radius:24px; padding:22px; border:2px solid #fde68a; box-shadow:0 4px 20px rgba(251,191,36,0.15); margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><circle cx="32" cy="32" r="10" fill="#f59e0b"/><circle cx="32" cy="32" r="6" fill="#fbbf24"/></svg>
+        <h2 style="font-family:'Pacifico',cursive; font-size:18px; color:#92400e;">Przychody</h2>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="font-size:13px; font-weight:700; color:#92400e; margin-bottom:5px; display:block; text-transform:uppercase; letter-spacing:0.5px;">💼 Pensja / zlecenia</label>
+        <input type="number" placeholder="0,00" id="przychod-pensja" oninput="zapiszMiesiac()" style="background:rgba(255,252,235,0.8); border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-family:'Nunito',sans-serif; font-size:15px; color:#78350f; width:100%;" />
+      </div>
+      <div>
+        <label style="font-size:13px; font-weight:700; color:#92400e; margin-bottom:5px; display:block; text-transform:uppercase; letter-spacing:0.5px;">✨ Inne przychody</label>
+        <input type="number" placeholder="0,00" id="przychod-inne" oninput="zapiszMiesiac()" style="background:rgba(255,252,235,0.8); border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-family:'Nunito',sans-serif; font-size:15px; color:#78350f; width:100%;" />
+      </div>
+    </div>
+
+    <div style="background:rgba(255,253,240,0.92); border-radius:24px; padding:22px; border:2px solid #fde68a; box-shadow:0 4px 20px rgba(251,191,36,0.15); margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><circle cx="32" cy="32" r="10" fill="#f59e0b"/><circle cx="32" cy="32" r="6" fill="#fbbf24"/></svg>
+        <h2 style="font-family:'Pacifico',cursive; font-size:18px; color:#92400e;">Planowane wydatki</h2>
+      </div>
+      <div class="grid-2" id="gridKategorii"></div>
+    </div>
+
+    <div style="background:rgba(255,253,240,0.92); border-radius:24px; padding:22px; border:2px solid #fde68a; box-shadow:0 4px 20px rgba(251,191,36,0.15); margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><circle cx="32" cy="32" r="10" fill="#f59e0b"/><circle cx="32" cy="32" r="6" fill="#fbbf24"/></svg>
+        <h2 style="font-family:'Pacifico',cursive; font-size:18px; color:#92400e;">Notatka</h2>
+      </div>
+      <textarea id="notatka" placeholder="Wpisz swoje przemyślenia, cele na ten miesiąc... 🌸" rows="3" oninput="zapiszMiesiac()" style="background:rgba(255,252,235,0.8); border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-family:'Nunito',sans-serif; font-size:15px; color:#78350f; width:100%; resize:vertical; min-height:80px;"></textarea>
+    </div>
+  </div>
+
+  <!-- ZAKŁADKA: TRANSAKCJE -->
+  <div id="sekcja-transakcje" class="hidden fade-in">
+    <div style="background:rgba(255,253,240,0.92); border-radius:24px; padding:22px; border:2px solid #fde68a; box-shadow:0 4px 20px rgba(251,191,36,0.15); margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><circle cx="32" cy="32" r="10" fill="#f59e0b"/><circle cx="32" cy="32" r="6" fill="#fbbf24"/></svg>
+        <h2 style="font-family:'Pacifico',cursive; font-size:18px; color:#92400e;">Dodaj transakcję</h2>
+      </div>
+      <div style="display:grid; gap:12px;">
+        <div>
+          <label style="font-size:13px; font-weight:700; color:#92400e; margin-bottom:5px; display:block; text-transform:uppercase; letter-spacing:0.5px;">Opis</label>
+          <input type="text" id="nowaOpis" placeholder="np. Biedronka, Kawa z Kasią..." onkeydown="if(event.key==='Enter')dodajTransakcje()" style="background:rgba(255,252,235,0.8); border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-family:'Nunito',sans-serif; font-size:15px; color:#78350f; width:100%;" />
+        </div>
+        <div class="grid-2">
+          <div>
+            <label style="font-size:13px; font-weight:700; color:#92400e; margin-bottom:5px; display:block; text-transform:uppercase; letter-spacing:0.5px;">Kwota (PLN)</label>
+            <input type="number" id="nowaKwota" placeholder="0,00" onkeydown="if(event.key==='Enter')dodajTransakcje()" style="background:rgba(255,252,235,0.8); border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-family:'Nunito',sans-serif; font-size:15px; color:#78350f; width:100%;" />
+          </div>
+          <div>
+            <label style="font-size:13px; font-weight:700; color:#92400e; margin-bottom:5px; display:block; text-transform:uppercase; letter-spacing:0.5px;">Typ</label>
+            <select id="nowaTyp" style="background:rgba(255,252,235,0.8); border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-family:'Nunito',sans-serif; font-size:15px; color:#78350f; width:100%;">
+              <option value="wydatek">📉 Wydatek</option>
+              <option value="przychod">📈 Przychód</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label style="font-size:13px; font-weight:700; color:#92400e; margin-bottom:5px; display:block; text-transform:uppercase; letter-spacing:0.5px;">Kategoria</label>
+          <select id="nowaKategoria" style="background:rgba(255,252,235,0.8); border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-family:'Nunito',sans-serif; font-size:15px; color:#78350f; width:100%;"></select>
+        </div>
+        <button id="btnDodaj" onclick="dodajTransakcje()" style="background:linear-gradient(135deg,#f59e0b,#fbbf24); border:none; border-radius:18px; padding:14px; font-family:'Nunito',sans-serif; font-weight:900; font-size:16px; color:white; cursor:pointer; box-shadow:0 4px 16px rgba(245,158,11,0.4);">
+          🌸 Dodaj transakcję
+        </button>
+      </div>
+    </div>
+
+    <div id="listaTransakcji"></div>
+  </div>
+
+  <!-- ZAKŁADKA: TYGODNIOWY -->
+  <div id="sekcja-tygodniowy" class="hidden fade-in">
+    <div style="background:rgba(255,253,240,0.92); border-radius:24px; padding:22px; border:2px solid #fde68a; box-shadow:0 4px 20px rgba(251,191,36,0.15); margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><circle cx="32" cy="32" r="10" fill="#f59e0b"/><circle cx="32" cy="32" r="6" fill="#fbbf24"/></svg>
+        <h2 style="font-family:'Pacifico',cursive; font-size:18px; color:#92400e;">Podział tygodniowy</h2>
+      </div>
+      <p style="color:#b45309; font-size:13px; margin-bottom:16px; font-weight:600;">Transakcje z tego miesiąca pogrupowane po dniach:</p>
+      <div id="listaWgDni"></div>
+    </div>
+    <div style="background:rgba(255,253,240,0.92); border-radius:24px; padding:22px; border:2px solid #fde68a; box-shadow:0 4px 20px rgba(251,191,36,0.15); margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><circle cx="32" cy="32" r="10" fill="#f59e0b"/><circle cx="32" cy="32" r="6" fill="#fbbf24"/></svg>
+        <h2 style="font-family:'Pacifico',cursive; font-size:18px; color:#92400e;">Wydatki per kategoria</h2>
+      </div>
+      <div id="slupkiKategorii"></div>
+    </div>
+  </div>
+
+  <!-- ZAKŁADKA: OSZCZĘDNOŚCI -->
+  <div id="sekcja-oszczednosci" class="hidden fade-in">
+    <div style="background:rgba(255,253,240,0.92); border-radius:24px; padding:22px; border:2px solid #fde68a; box-shadow:0 4px 20px rgba(251,191,36,0.15); margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><circle cx="32" cy="32" r="10" fill="#f59e0b"/><circle cx="32" cy="32" r="6" fill="#fbbf24"/></svg>
+        <h2 style="font-family:'Pacifico',cursive; font-size:18px; color:#92400e;">Mój cel oszczędnościowy</h2>
+      </div>
+      <div style="display:grid; gap:12px;">
+        <div>
+          <label style="font-size:13px; font-weight:700; color:#92400e; margin-bottom:5px; display:block; text-transform:uppercase; letter-spacing:0.5px;">Nazwa celu</label>
+          <input type="text" id="nazwaOszczednosci" placeholder="np. Wakacje 🌴, Nowy laptop 💻..." oninput="zapiszGlobal()" style="background:rgba(255,252,235,0.8); border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-family:'Nunito',sans-serif; font-size:15px; color:#78350f; width:100%;" />
+        </div>
+        <div class="grid-2">
+          <div>
+            <label style="font-size:13px; font-weight:700; color:#92400e; margin-bottom:5px; display:block; text-transform:uppercase; letter-spacing:0.5px;">Cel (PLN)</label>
+            <input type="number" id="celOszczednosci" placeholder="5000" oninput="zapiszGlobal(); odswiezPasek()" style="background:rgba(255,252,235,0.8); border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-family:'Nunito',sans-serif; font-size:15px; color:#78350f; width:100%;" />
+          </div>
+          <div>
+            <label style="font-size:13px; font-weight:700; color:#92400e; margin-bottom:5px; display:block; text-transform:uppercase; letter-spacing:0.5px;">Odłożono (PLN)</label>
+            <input type="number" id="aktualneOszczednosci" placeholder="0" oninput="zapiszGlobal(); odswiezPasek()" style="background:rgba(255,252,235,0.8); border:2px solid #fcd34d; border-radius:14px; padding:10px 14px; font-family:'Nunito',sans-serif; font-size:15px; color:#78350f; width:100%;" />
+          </div>
+        </div>
+      </div>
+      <div id="pasekOszczednosci" class="hidden" style="margin-top:20px; padding:20px; background:#fef9c3; border-radius:20px; border:2px solid #fde68a; text-align:center;">
+        <div id="nazwaOszczLabel" style="font-family:'Pacifico',cursive; font-size:16px; color:#92400e; margin-bottom:12px;"></div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:#b45309; margin-bottom:8px;">
+          <span id="pasekOd"></span><span id="pasekProc"></span><span id="pasekDo"></span>
+        </div>
+        <div style="background:#fef3c7; border-radius:20px; height:20px; overflow:hidden; border:2px solid #fde68a;">
+          <div id="pasekWypelnienie" style="height:100%; width:0%; background:linear-gradient(90deg,#f59e0b,#fbbf24,#fde68a); border-radius:20px; transition:width 0.8s ease; position:relative;"></div>
+        </div>
+        <div id="pasekKomunikat" style="margin-top:10px; font-size:13px; font-weight:700; color:#b45309;"></div>
+      </div>
+    </div>
+
+    <div style="background:rgba(255,253,240,0.92); border-radius:24px; padding:22px; border:2px solid #fde68a; box-shadow:0 4px 20px rgba(251,191,36,0.15); margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><circle cx="32" cy="32" r="10" fill="#f59e0b"/><circle cx="32" cy="32" r="6" fill="#fbbf24"/></svg>
+        <h2 style="font-family:'Pacifico',cursive; font-size:18px; color:#92400e;">Podsumowanie miesiąca</h2>
+      </div>
+      <div style="display:grid; gap:10px;" id="podsumowanie"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="text-align:center; margin-top:40px; opacity:0.5;">
+    <span style="font-family:'Pacifico',cursive; color:#b45309; font-size:13px;">🌸</span>
+  </div>
+</div>
+
+<script>
+const KATEGORIE = [
+  { id: "mieszkanie", label: "🏠 Mieszkanie", kolor: "#f59e0b" },
+  { id: "jedzenie",   label: "🛒 Jedzenie",   kolor: "#f97316" },
+  { id: "transport",  label: "🚌 Transport",  kolor: "#84cc16" },
+  { id: "uroda",      label: "💄 Uroda",      kolor: "#ec4899" },
+  { id: "rozrywka",   label: "🎬 Rozrywka",   kolor: "#8b5cf6" },
+  { id: "zdrowie",    label: "💊 Zdrowie",    kolor: "#14b8a6" },
+  { id: "oszczednosci",label:"🐷 Oszczędności",kolor:"#f43f5e"},
+  { id: "inne",       label: "✨ Inne",       kolor: "#6366f1" },
+];
+const MIESIACE = ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
+
+let teraz = new Date();
+let miesiac = teraz.getMonth();
+let rok = teraz.getFullYear();
+let aktualnaZakladka = "miesiac";
+
+function kluczMiesiac() { return `budzet-${rok}-${miesiac}`; }
+function pobierzDane() {
+  try { return JSON.parse(localStorage.getItem(kluczMiesiac()) || "{}"); } catch { return {}; }
+}
+function pobierzGlobal() {
+  try { return JSON.parse(localStorage.getItem("budzet-global") || "{}"); } catch { return {}; }
+}
+function fmt(n) {
+  return new Intl.NumberFormat("pl-PL",{style:"currency",currency:"PLN",maximumFractionDigits:2}).format(n||0);
+}
+
+function zapiszMiesiac() {
+  const d = pobierzDane();
+  d.przychody = d.przychody || {};
+  d.przychody.pensja = document.getElementById("przychod-pensja").value;
+  d.przychody.inne = document.getElementById("przychod-inne").value;
+  d.wydatkiKat = d.wydatkiKat || {};
+  KATEGORIE.forEach(k => {
+    const el = document.getElementById("kat-"+k.id);
+    if (el) d.wydatkiKat[k.id] = el.value;
+  });
+  d.notatka = document.getElementById("notatka").value;
+  localStorage.setItem(kluczMiesiac(), JSON.stringify(d));
+  odswiezBilans();
+}
+
+function zapiszGlobal() {
+  localStorage.setItem("budzet-global", JSON.stringify({
+    cel: document.getElementById("celOszczednosci").value,
+    nazwa: document.getElementById("nazwaOszczednosci").value,
+    aktualne: document.getElementById("aktualneOszczednosci").value,
+  }));
+}
+
+function odswiezPasek() {
+  const cel = parseFloat(document.getElementById("celOszczednosci").value||0);
+  const akt = parseFloat(document.getElementById("aktualneOszczednosci").value||0);
+  const nazwa = document.getElementById("nazwaOszczednosci").value;
+  const pasek = document.getElementById("pasekOszczednosci");
+  if (!cel) { pasek.classList.add("hidden"); return; }
+  pasek.classList.remove("hidden");
+  const proc = Math.min(100, (akt/cel)*100);
+  document.getElementById("nazwaOszczLabel").textContent = nazwa || "Mój cel";
+  document.getElementById("pasekOd").textContent = fmt(akt);
+  document.getElementById("pasekProc").textContent = Math.round(proc)+"%";
+  document.getElementById("pasekDo").textContent = fmt(cel);
+  document.getElementById("pasekWypelnienie").style.width = proc+"%";
+  const kom = document.getElementById("pasekKomunikat");
+  if (proc >= 100) {
+    kom.textContent = "🎉 Cel osiągnięty! Brawo! 🎊";
+    kom.style.fontSize = "20px";
+  } else {
+    kom.style.fontSize = "13px";
+    kom.textContent = akt ? `Zostało jeszcze ${fmt(cel-akt)} 💪` : "";
+  }
+}
+
+function sumaTransakcji(transakcje, typ, kat) {
+  return transakcje.filter(t => (!typ||t.typ===typ)&&(!kat||t.kategoria===kat)).reduce((s,t)=>s+parseFloat(t.kwota||0),0);
+}
+
+function odswiezBilans() {
+  const d = pobierzDane();
+  const pr = d.przychody || {};
+  const wk = d.wydatkiKat || {};
+  const tr = d.transakcje || [];
+  const calkowitePrzychody = Object.values(pr).reduce((a,b)=>a+parseFloat(b||0),0) + sumaTransakcji(tr,"przychod");
+  const sumaKat = KATEGORIE.reduce((acc,k)=>{ acc[k.id]=(parseFloat(wk[k.id]||0))+sumaTransakcji(tr,"wydatek",k.id); return acc; },{});
+  const calkowiteWydatki = Object.values(sumaKat).reduce((a,b)=>a+b,0);
+  const bilans = calkowitePrzychody - calkowiteWydatki;
+  document.getElementById("sumaPrzychody").textContent = fmt(calkowitePrzychody);
+  document.getElementById("sumaWydatki").textContent = fmt(calkowiteWydatki);
+  document.getElementById("sumaBilans").textContent = fmt(bilans);
+  document.getElementById("bilansBg").style.background = bilans>=0?"#86efac":"#fca5a5";
+  document.getElementById("bilansIkona").textContent = bilans>=0?"🌟":"😬";
+  return { calkowitePrzychody, calkowiteWydatki, bilans, sumaKat };
+}
+
+function wczytajMiesiac() {
+  document.getElementById("naglowekMiesiac").textContent = MIESIACE[miesiac]+" "+rok;
+  const d = pobierzDane();
+  const pr = d.przychody || {};
+  const wk = d.wydatkiKat || {};
+  document.getElementById("przychod-pensja").value = pr.pensja || "";
+  document.getElementById("przychod-inne").value = pr.inne || "";
+  KATEGORIE.forEach(k => {
+    const el = document.getElementById("kat-"+k.id);
+    if (el) el.value = wk[k.id] || "";
+  });
+  document.getElementById("notatka").value = d.notatka || "";
+  odswiezBilans();
+  odswiezTransakcje();
+  odswiezTygodniowy();
+  odswiezPodsumowanie();
+}
+
+function zmienMiesiac(delta) {
+  let d = new Date(rok, miesiac+delta);
+  miesiac = d.getMonth();
+  rok = d.getFullYear();
+  wczytajMiesiac();
+}
+
+function budujKategorie() {
+  const grid = document.getElementById("gridKategorii");
+  const sel = document.getElementById("nowaKategoria");
+  grid.innerHTML = "";
+  sel.innerHTML = "";
+  KATEGORIE.forEach(k => {
+    const div = document.createElement("div");
+    div.innerHTML = `<label style="font-size:13px;font-weight:700;color:#78350f;margin-bottom:5px;display:block;text-transform:uppercase;letter-spacing:0.5px;">${k.label}</label>
+      <input type="number" id="kat-${k.id}" placeholder="0,00" oninput="zapiszMiesiac()" style="background:rgba(255,252,235,0.8);border:2px solid ${k.kolor}88;border-radius:14px;padding:10px 14px;font-family:'Nunito',sans-serif;font-size:15px;color:#78350f;width:100%;" />`;
+    grid.appendChild(div);
+    const opt = document.createElement("option");
+    opt.value = k.id; opt.textContent = k.label;
+    sel.appendChild(opt);
+  });
+}
+
+function dodajTransakcje() {
+  const opis = document.getElementById("nowaOpis").value.trim();
+  const kwota = document.getElementById("nowaKwota").value;
+  if (!opis || !kwota) return;
+  const d = pobierzDane();
+  if (!d.transakcje) d.transakcje = [];
+  d.transakcje.push({
+    id: Date.now(),
+    opis,
+    kwota,
+    typ: document.getElementById("nowaTyp").value,
+    kategoria: document.getElementById("nowaKategoria").value,
+    data: new Date().toLocaleDateString("pl-PL"),
+  });
+  localStorage.setItem(kluczMiesiac(), JSON.stringify(d));
+  document.getElementById("nowaOpis").value = "";
+  document.getElementById("nowaKwota").value = "";
+  const btn = document.getElementById("btnDodaj");
+  btn.classList.add("pop");
+  setTimeout(()=>btn.classList.remove("pop"),600);
+  odswiezTransakcje();
+  odswiezBilans();
+  odswiezTygodniowy();
+  odswiezPodsumowanie();
+}
+
+function usunTransakcje(id) {
+  const d = pobierzDane();
+  d.transakcje = (d.transakcje||[]).filter(t=>t.id!==id);
+  localStorage.setItem(kluczMiesiac(), JSON.stringify(d));
+  odswiezTransakcje();
+  odswiezBilans();
+  odswiezTygodniowy();
+  odswiezPodsumowanie();
+}
+
+function odswiezTransakcje() {
+  const d = pobierzDane();
+  const tr = d.transakcje || [];
+  const el = document.getElementById("listaTransakcji");
+  if (tr.length === 0) {
+    el.innerHTML = `<div style="text-align:center;padding:40px 20px;color:#b45309;opacity:0.6;"><p style="font-weight:700;font-size:16px;">Brak transakcji w tym miesiącu</p><p style="font-size:13px;">Dodaj pierwszą powyżej! 🌸</p></div>`;
+    return;
+  }
+  const html = `<div style="background:rgba(255,253,240,0.92);border-radius:24px;padding:22px;border:2px solid #fde68a;box-shadow:0 4px 20px rgba(251,191,36,0.15);margin-bottom:16px;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="14" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="32" cy="50" rx="8" ry="13" fill="#fde68a" opacity="0.8"/><ellipse cx="14" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><ellipse cx="50" cy="32" rx="13" ry="8" fill="#fde68a" opacity="0.8"/><circle cx="32" cy="32" r="10" fill="#f59e0b"/><circle cx="32" cy="32" r="6" fill="#fbbf24"/></svg>
+      <h2 style="font-family:'Pacifico',cursive;font-size:18px;color:#92400e;">Historia (${tr.length})</h2>
+    </div>
+    <div style="display:grid;gap:8px;">
+    ${[...tr].reverse().map(t => {
+      const k = KATEGORIE.find(x=>x.id===t.kategoria)||{label:"✨ Inne"};
+      const ikona = k.label.split(" ")[0];
+      const katNazwa = k.label.split(" ").slice(1).join(" ");
+      return `<div class="tr-row" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,251,235,0.6);border:1.5px solid #fde68a;transition:background 0.2s;">
+        <div style="font-size:18px;">${ikona}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:700;color:#78350f;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.opis}</div>
+          <div style="font-size:11px;color:#b45309;">${t.data} • ${katNazwa}</div>
+        </div>
+        <div style="font-weight:900;color:${t.typ==='wydatek'?'#dc2626':'#16a34a'};font-size:15px;white-space:nowrap;">${t.typ==='wydatek'?'-':'+'}${fmt(t.kwota)}</div>
+        <button class="del-btn" onclick="usunTransakcje(${t.id})" style="background:#fee2e2;border:none;border-radius:10px;width:28px;height:28px;cursor:pointer;font-size:13px;color:#dc2626;transition:background 0.2s;flex-shrink:0;">✕</button>
+      </div>`;
+    }).join("")}
+    </div>
+  </div>`;
+  el.innerHTML = html;
+}
+
+function odswiezTygodniowy() {
+  const d = pobierzDane();
+  const tr = d.transakcje || [];
+  const wgDni = {};
+  tr.forEach(t => {
+    wgDni[t.data] = wgDni[t.data] || {wydatki:0,przychody:0};
+    if (t.typ==="wydatek") wgDni[t.data].wydatki += parseFloat(t.kwota||0);
+    else wgDni[t.data].przychody += parseFloat(t.kwota||0);
+  });
+  const elDni = document.getElementById("listaWgDni");
+  if (Object.keys(wgDni).length===0) {
+    elDni.innerHTML = `<div style="text-align:center;padding:30px;color:#b45309;opacity:0.6;"><p style="font-weight:700;">Brak danych 🌸</p><p style="font-size:13px;">Najpierw dodaj transakcje w zakładce 💸</p></div>`;
+  } else {
+    elDni.innerHTML = Object.entries(wgDni).sort((a,b)=>b[0].localeCompare(a[0])).map(([data,v])=>`
+      <div style="margin-bottom:12px;padding:12px;border-radius:16px;background:#fef9c3;border:1.5px solid #fde68a;">
+        <div style="font-weight:800;color:#92400e;margin-bottom:6px;font-size:14px;">📅 ${data}</div>
+        <div style="display:flex;gap:12px;">
+          ${v.wydatki>0?`<span style="background:#fecaca;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700;color:#dc2626;">-${fmt(v.wydatki)}</span>`:""}
+          ${v.przychody>0?`<span style="background:#bbf7d0;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700;color:#15803d;">+${fmt(v.przychody)}</span>`:""}
+        </div>
+      </div>`).join("");
+  }
+  const wk = d.wydatkiKat || {};
+  const sumaKat = KATEGORIE.reduce((acc,k)=>{ acc[k.id]=(parseFloat(wk[k.id]||0))+sumaTransakcji(tr,"wydatek",k.id); return acc; },{});
+  const maks = Math.max(...Object.values(sumaKat), 1);
+  const elSlupki = document.getElementById("slupkiKategorii");
+  const widoczne = KATEGORIE.filter(k=>sumaKat[k.id]>0);
+  if (widoczne.length===0) {
+    elSlupki.innerHTML = `<p style="text-align:center;color:#b45309;opacity:0.6;font-weight:700;">Brak wydatków 🌸</p>`;
+  } else {
+    elSlupki.innerHTML = widoczne.map(k=>`
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <span style="font-weight:700;color:#78350f;font-size:13px;">${k.label}</span>
+          <span style="font-weight:800;color:#92400e;font-size:13px;">${fmt(sumaKat[k.id])}</span>
+        </div>
+        <div style="background:#fef3c7;border-radius:10px;height:10px;overflow:hidden;">
+          <div style="height:100%;width:${(sumaKat[k.id]/maks)*100}%;background:${k.kolor};border-radius:10px;transition:width 0.5s ease;"></div>
+        </div>
+      </div>`).join("");
+  }
+}
+
+function odswiezPodsumowanie() {
+  const { calkowitePrzychody, calkowiteWydatki, bilans } = odswiezBilans();
+  document.getElementById("podsumowanie").innerHTML = [
+    { label:"Łączne przychody", value:calkowitePrzychody, ikona:"📈", kolor:"#bbf7d0" },
+    { label:"Łączne wydatki",   value:calkowiteWydatki,   ikona:"📉", kolor:"#fecaca" },
+    { label:"Do odłożenia",     value:Math.max(0,bilans), ikona:"🐷", kolor:"#fde68a" },
+  ].map(p=>`<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:${p.kolor};border-radius:16px;">
+    <span style="font-size:22px;">${p.ikona}</span>
+    <span style="flex:1;font-weight:700;color:#1c1917;font-size:14px;">${p.label}</span>
+    <span style="font-weight:900;color:#1c1917;font-size:16px;">${fmt(p.value)}</span>
+  </div>`).join("");
+}
+
+function pokazZakladke(id) {
+  ["miesiac","transakcje","tygodniowy","oszczednosci"].forEach(z => {
+    document.getElementById("sekcja-"+z).classList.toggle("hidden", z!==id);
+    const btn = document.getElementById("tab-"+z);
+    if (z===id) {
+      btn.style.background="#f59e0b"; btn.style.border="2px solid #d97706"; btn.style.color="white";
+      btn.style.boxShadow="0 4px 12px rgba(245,158,11,0.4)";
+    } else {
+      btn.style.background="#fef3c7"; btn.style.border="2px solid #fcd34d"; btn.style.color="#92400e";
+      btn.style.boxShadow="none";
+    }
+  });
+  aktualnaZakladka = id;
+  if (id==="tygodniowy") { odswiezTygodniowy(); }
+  if (id==="oszczednosci") { odswiezPodsumowanie(); odswiezPasek(); }
+}
+
+// Init
+budujKategorie();
+const g = pobierzGlobal();
+document.getElementById("celOszczednosci").value = g.cel||"";
+document.getElementById("nazwaOszczednosci").value = g.nazwa||"Wakacje 🌴";
+document.getElementById("aktualneOszczednosci").value = g.aktualne||"";
+wczytajMiesiac();
+</script>
+</body>
+</html>
